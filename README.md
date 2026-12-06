@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Waypoint — Full-Stack AI Cold Outreach for Indian Startups
 
-## Getting Started
+Waypoint is a full-stack, Mapped-inspired (`mpped.com`) cold-emailing platform built for breaking into high-velocity startups in India. It features a Mapped-style product landing page (`/`), salted PBKDF2 authentication (`/login`, `/register`) with 1-click Demo Workspace access, relational **SQLite (`node:sqlite`)** persistence, local PDF CV parsing, multi-signal founder ranking, batch email generation, live DNS MX/SPF/DMARC verification, safe test sending, and a Table/Kanban outreach CRM—requiring **zero paid API keys**.
 
-First, run the development server:
+## Full-Stack Architecture & Routes
+
+- **Landing Page (`/`)**: Mapped-inspired sky hero, interactive 3-step live product showcase, ecosystem badges, and architecture overview.
+- **Auth (`/login`, `/register`)**: Full Sign Up & Sign In with per-user salted PBKDF2 password hashing (`node:crypto`), HTTP-only HMAC-SHA256 signed session cookies, and 1-click **Demo Candidate (Aarav Mehta · IIT Bombay)** login.
+- **Full-Stack Workspace (`/app`)**:
+  - **Overview (Command Center)**: Funnel KPIs, uncontacted high-match founder queue, live SQLite activity feed, and sector distribution.
+  - **1. Background**: Drag-and-drop PDF/TXT CV parsing via `unpdf`, quick prompts, and live **"What Waypoint read"** fact extraction panel.
+  - **2. People**: 37 founders across 35 curated Indian startups ranked across 6 weighted dimensions + TF-IDF similarity, with **Shortlist bookmarks** and **Batch Generate Emails** multi-select.
+  - **3. Review & Send**: Split-pane Composer + Profile View with highlighted shared-connection hooks, **60-second Proof-of-Work Teardown** insertion, **Day 4 / Day 9 Follow-up Sequences**, **Fact Grounding Audit**, optional local **Ollama (`llama3.2`)**, live DNS MX verification, `.eml` export, and **Safe Test Send** via Ethereal SMTP sandbox or session-only custom SMTP.
+  - **4. Outreach CRM**: Switch between **Table View** and **Kanban Pipeline Board** (`Drafted`, `Reviewed`, `Test Sent`, `Replied`, `Coffee Chat`), edit notes, and **Export CSV**.
+  - **Startup DB & Lab**: Browse 35 live-MX-verified Indian startups, **Add Custom Indian Startups** (persisted to SQLite with live DNS MX check), test any domain in the **Live Email Finder & DNS Verifier**, and simulate scaling costs with the **Interactive Cost Calculator**.
+
+## Relational SQLite Schema (`src/lib/db.ts`)
+
+Backed by Node's built-in `node:sqlite` (`data/waypoint.db`, with automatic JSON fallback on older Node or read-only serverless hosts):
+- `users` — Salted PBKDF2 credentials & demo flag
+- `profiles` — Parsed resume text, answers, and extracted facts per user
+- `outreach_records` — Full email drafts, statuses, Ethereal preview links, and notes
+- `bookmarks` — Shortlisted founders per user
+- `custom_entries` — User-added Indian startups & founders with live DNS telemetry
+- `activity_events` — Timestamped workspace audit log
+
+## Quick Start (Zero API Keys Needed)
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) and click **Launch Live Demo Workspace** (or register your own account).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Optional: Local Open-Source LLM (Ollama)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+ollama pull llama3.2
+ollama serve
+```
 
-## Learn More
+Waypoint auto-detects `http://localhost:11434` and surfaces an **Ollama LLM** toggle in the Review header.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `npm run dev` — Start local development server
+- `npm run build` — Production build (`next build`)
+- `npm run start` — Serve production build
+- `npm run lint` — Run ESLint
+- `node scripts/verify-domains.mjs` — Run live DNS MX & SPF verification across all 35 curated domains
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Safety & Terms Notice
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Zero API keys** are committed or required.
+- **Real founders are never emailed** from this tool (`POST /api/send-test-email` enforces a server-side `403` guard against sending to any founder address in the database).
