@@ -9,7 +9,7 @@ Waypoint is a full-stack, Mapped-inspired (`mpped.com`) cold-emailing platform b
 - **Full-Stack Workspace (`/app`)**:
   - **Overview (Command Center)**: Funnel KPIs, uncontacted high-match founder queue, live SQLite activity feed, and sector distribution.
   - **1. Background**: Drag-and-drop PDF/TXT CV parsing via `unpdf`, quick prompts, and live **"What Waypoint read"** fact extraction panel.
-  - **2. People**: 37 founders across 35 curated Indian startups ranked across 6 weighted dimensions + TF-IDF similarity, with **Shortlist bookmarks** and **Batch Generate Emails** multi-select.
+  - **2. People**: 44 founders across 35 curated Indian startups ranked across 6 weighted dimensions + TF-IDF similarity, with **Shortlist bookmarks** and **Batch Generate Emails** multi-select.
   - **3. Review & Send**: Split-pane Composer + Profile View with highlighted shared-connection hooks, **60-second Proof-of-Work Teardown** insertion, **Day 4 / Day 9 Follow-up Sequences**, **Fact Grounding Audit**, optional local **Ollama (`llama3.2`)**, live DNS MX verification, `.eml` export, and **Safe Test Send** via Ethereal SMTP sandbox or session-only custom SMTP.
   - **4. Outreach CRM**: Switch between **Table View** and **Kanban Pipeline Board** (`Drafted`, `Reviewed`, `Test Sent`, `Replied`, `Coffee Chat`), edit notes, and **Export CSV**.
   - **Startup DB & Lab**: Browse 35 live-MX-verified Indian startups, **Add Custom Indian Startups** (persisted to SQLite with live DNS MX check), test any domain in the **Live Email Finder & DNS Verifier**, and simulate scaling costs with the **Interactive Cost Calculator**.

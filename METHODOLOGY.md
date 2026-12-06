@@ -20,7 +20,7 @@ I translated this workflow from US investment banking to **early- and growth-sta
 
 ## Data sourcing
 
-Rather than scraping LinkedIn or violating any site's Terms of Service, I manually curated and cross-verified a database of **35 Indian startups** and **37 founders** from public primary sources:
+Rather than scraping LinkedIn or violating any site's Terms of Service, I manually curated and cross-verified a database of **35 Indian startups** and **44 founders** from public primary sources:
 
 - **Public startup directories & official company pages:** Y Combinator's public company directory (`ycombinator.com/companies`), official startup websites, engineering blogs, and public GitHub organizations.
 - **Public investor portfolio disclosures & interviews:** Elevation Capital, Lightspeed, Peak XV, Accel, Blume Ventures, Inc42, and public founder interviews/podcasts (e.g., Founder Thesis, AI Engineer Summit) to verify founder colleges, prior companies, and technical domains.
@@ -111,7 +111,7 @@ To satisfy the **zero API keys** requirement while keeping quality high:
 
 ## Limitations and trade-offs
 
-1. **Database Size vs. Verification Depth (35 startups / 37 founders):** I chose a high-signal, live-DNS-verified sample of 35 startups rather than scraping thousands of stale Crunchbase rows. Adding 500+ startups is straightforward via the typed `Startup` / `Founder` schema.
+1. **Database Size vs. Verification Depth (35 startups / 44 founders):** I chose a high-signal, live-DNS-verified sample of 35 startups rather than scraping thousands of stale Crunchbase rows. Adding 500+ startups is straightforward via the typed `Startup` / `Founder` schema.
 2. **Deterministic + Optional Ollama vs. Mandatory Cloud LLM:** Requiring an OpenAI/Anthropic key breaks out-of-the-box evaluation. The deterministic grounded composer guarantees $0 cost, <10 ms latency, and zero hallucinations, at the trade-off of slightly more structured phrasing compared to a frontier LLM unless local Ollama is running.
 3. **Catch-all Domains & SMTP Port 25 Blocking:** Residential/cloud IPs often block outbound TCP port 25, and ~30% of startup domains are catch-all. Therefore `/api/verify-email` verifies live DNS MX/SPF/DMARC cleanly without fragile port-25 sockets, and clearly labels inferred emails as MX-verified patterns rather than claiming 100% inbox-level certainty.
 4. **No Real-Time Gmail OAuth Sync Yet:** Outreach status updates (`Replied`, `Coffee Chat`) are tracked manually in the Outreach tab rather than auto-detected from Gmail threads.

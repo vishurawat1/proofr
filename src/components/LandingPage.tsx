@@ -188,7 +188,7 @@ export function LandingPage() {
                   idx: 1 as const,
                   num: "2",
                   title: "Find the right founders",
-                  desc: "See 37 founders across 35 Indian startups ranked by shared college, ex-employers, tech stack, and hobbies.",
+                  desc: "See 44 founders across 35 Indian startups ranked by shared college, ex-employers, tech stack, and hobbies.",
                 },
                 {
                   idx: 2 as const,
@@ -286,7 +286,7 @@ export function LandingPage() {
                       People — Ranked for you
                     </span>
                     <span className="text-xs text-slate-500">
-                      37 Indian Startup Founders
+                      44 Indian Startup Founders
                     </span>
                   </div>
                   <div className="divide-y divide-slate-100 text-xs">
@@ -444,7 +444,7 @@ export function LandingPage() {
           <div className="card-surface p-8 sm:p-10 space-y-4 bg-gradient-to-b from-white to-blue-50/40">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-semibold text-emerald-800">
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-              35 Curated Indian Startups · 37 Founders · 100% Live MX Verified
+              35 Curated Indian Startups · 44 Founders · 100% Live MX Verified
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
               Ready to explore the full-stack workspace?
